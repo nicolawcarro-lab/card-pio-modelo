@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cardápio - Hamburgueria Exemplo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --cor-principal: #ff914d; /* TROCAR COR AQUI SE QUISER */
+      --cor-fundo: #111111;
+      --cor-cartao: #1c1c1c;
+      --cor-texto: #f5f5f5;
+      --cor-secundaria: #ffce54;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #222 0, #000 60%);
+      color: var(--cor-texto);
+      min-height: 100vh;
+      padding-bottom: 80px; /* espaço pro botão fixo */
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 16px 10px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--cor-principal);
+    }
+
+    .subtitulo {
+      font-size: 14px;
+      color: #c5c5c5;
+      margin-top: 4px;
+    }
+
+    .tag-delivery {
+      margin-top: 8px;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 12px 24px;
+    }
+
+    .secao {
+      margin-top: 18px;
+    }
+
+    .secao-titulo {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .secao-titulo::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--cor-principal);
+    }
+
+    .grid-itens {
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-itens {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .item {
+      background: var(--cor-cartao);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .item-topo {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .item-nome {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .item-tag {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffce54;
+    }
+
+    .item-descricao {
+      font-size: 12px;
+      color: #d1d1d1;
+      margin-top: 2px;
+    }
+
+    .item-base {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .item-preco {
+      font-weight: 700;
+      color: var(--cor-secundaria);
+      font-size: 14px;
+    }
+
+    .info-gramas {
+      font-size: 11px;
+      color: #b0b0b0;
+    }
+
+    .badge-destaque {
+      font-size: 11px;
+      color: #000;
+      background: var(--cor-principal);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .linha {
+      margin: 16px 0 8px;
+      border: none;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .info-extra {
+      font-size: 11px;
+      color: #b8b8b8;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .btn-whatsapp {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      max-width: 480px;
+      width: calc(100% - 32px);
+      text-align: center;
+      text-decoration: none;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .btn-whatsapp span {
+      font-size: 18px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 10px;
+      color: #777;
+      margin: 18px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- TROQUE O NOME AQUI -->
+    <div class="logo">🔥 <span>Burger House</span> Prime</div>
+    <p class="subtitulo">Hambúrguer artesanal, batata crocante e refri gelado.</p>
+    <div class="tag-delivery">📍 Entregamos em até 45 min na região</div>
+  </header>
+
+  <main class="container">
+    <!-- COMBOS -->
+    <section class="secao">
+      <h2 class="secao-titulo">Combos do Dia</h2>
+      <div class="grid-itens">
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Combo Clássico</div>
+              <p class="item-descricao">
+                Hambúrguer tradicional + batata média + refrigerante lata.
+              </p>
+            </div>
+            <span class="badge-destaque">+ Vendido</span>
+          </div>
+          <div class="item-base">
+            <div>
+              <div class="item-preco">R$ 29,90</div>
+              <div class="info-gramas">Serve 1 pessoa</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Combo Duplo</div>
+              <p class="item-descricao">
+                Dois burgers, batata grande e 2 latas de refri.
+              </p>
+            </div>
+            <span class="item-tag">Promo</span>
+          </div>
+          <div class="item-base">
+            <div>
+              <div class="item-preco">R$ 49,90</div>
+              <div class="info-gramas">Serve 2 pessoas</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="linha" />
+
+    <!-- HAMBÚRGUERES -->
+    <section class="secao">
+      <h2 class="secao-titulo">Hambúrgueres Artesanais</h2>
+      <div class="grid-itens">
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Cheddar Bacon</div>
+              <p class="item-descricao">
+                Pão brioche, blend 150g, cheddar, bacon crocante e maionese da
+                casa.
+              </p>
+            </div>
+          </div>
+          <div class="item-base">
+            <div>
+              <div class="item-preco">R$ 26,90</div>
+              <div class="info-gramas">150g de carne</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Smash da Casa</div>
+              <p class="item-descricao">
+                Dois smash 80g, queijo prato, cebola na chapa e molho especial.
+              </p>
+            </div>
+            <span class="item-tag">Smash</span>
+          </div>
+          <div class="item-base">
+            <div>
+              <div class="item-preco">R$ 24,90</div>
+              <div class="info-gramas">2x80g</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="linha" />
+
+    <!-- PORÇÕES -->
+    <section class="secao">
+      <h2 class="secao-titulo">Porções</h2>
+      <div class="grid-itens">
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Batata Frita</div>
+              <p class="item-descricao">
+                Porção de batata frita crocante com sal e ervas.
+              </p>
+            </div>
+          </div>
+          <div class="item-base">
+            <div>
+              <div class="item-preco">R$ 14,90</div>
+              <div class="info-gramas">300g</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Onion Rings</div>
+              <p class="item-descricao">
+                Anéis de cebola empanados, crocantes por fora e macios por
+                dentro.
+              </p>
+            </div>
+          </div>
+          <div class="item-base">
+            <div>
+              <div class="item-preco">R$ 19,90</div>
+              <div class="info-gramas">12 unidades</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="linha" />
+
+    <!-- BEBIDAS -->
+    <section class="secao">
+      <h2 class="secao-titulo">Bebidas</h2>
+      <div class="grid-itens">
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Refrigerante Lata</div>
+              <p class="item-descricao">Coca, Guaraná, Fanta.</p>
+            </div>
+          </div>
+          <div class="item-base">
+            <div class="item-preco">R$ 6,00</div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Água com Gás / sem Gás</div>
+              <p class="item-descricao">Garrafa 500ml.</p>
+            </div>
+          </div>
+          <div class="item-base">
+            <div class="item-preco">R$ 4,00</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="linha" />
+
+    <!-- SOBREMESAS -->
+    <section class="secao">
+      <h2 class="secao-titulo">Sobremesas</h2>
+      <div class="grid-itens">
+        <article class="item">
+          <div class="item-topo">
+            <div>
+              <div class="item-nome">Brownie com sorvete</div>
+              <p class="item-descricao">
+                Brownie de chocolate servido com bola de sorvete de creme.
+              </p>
+            </div>
+          </div>
+          <div class="item-base">
+            <div class="item-preco">R$ 15,90</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="info-extra">
+      ⏰ Atendimento de terça a domingo, das 18h às 23h. <br />
+      Valores e itens sujeitos a alteração sem aviso prévio.
+    </p>
+
+    <footer>
+      Cardápio online desenvolvido sob medida. <!-- Você pode pôr seu nome fantasia aqui -->
+    </footer>
+  </main>
+
+  <!-- TROCAR O NÚMERO AQUI PARA O WHATSAPP DO CLIENTE -->
+  <a
+    class="btn-whatsapp"
+    href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido%20pelo%20card%C3%A1pio%20online."
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span>🟢</span> Pedir pelo WhatsApp
+  </a>
+</body>
+</html>
